@@ -3,7 +3,15 @@ on:
   push:
     branches:
       - 3-22.04
+      - 5-24.04
   pull_request:
+  workflow_call:
+    inputs:
+      submit_dependency_graph:
+        description: "Submit SBOM to GitHub Dependency Graph"
+        required: false
+        type: boolean
+        default: false
 jobs:
   build:
     uses: ./.github/workflows/build.yaml
